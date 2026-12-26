@@ -1,1 +1,16 @@
 04-led-matrix/veronika. ino
+
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+MD_Parola display(MD_MAX72XX::PAROLA_HW, 10, 1);
+
+void setup() {
+  display.begin();
+  display.displayScroll("VERONIKA", PA_LEFT, PA_SCROLL_LEFT, 100);
+}
+
+void loop() {
+  if (display.displayAnimate()) display.displayReset();
+}
